@@ -627,6 +627,91 @@ article:last-child {
     .footer-logo {
         text-align: center;
     }
+
+    /* Modal sur mobile */
+    .modal-contact {
+        align-items: flex-start;
+        padding-top: 80px;
+    }
+
+    .modal-content {
+        width: 286px;
+        height: 630px;
+        max-width: 286px;
+        max-height: 630px;
+        padding: 0;
+        border: 3px solid #000000;
+        opacity: 1;
+        overflow-y: auto;
+    }
+
+    .modal-header {
+        padding-top: 23px;
+        margin-bottom: 0;
+    }
+
+    .modal-header img {
+        height: 55px;
+    }
+
+    .modal-body {
+        padding: 23px 0 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .modal-body .wpcf7-form p {
+        margin-bottom: 8px;
+        width: 190px;
+    }
+
+    .modal-body label {
+        width: 190px;
+        font-size: 10px;
+        margin-bottom: 3px;
+    }
+
+    .modal-body input[type="text"],
+    .modal-body input[type="email"],
+    .modal-body input[type="tel"],
+    .modal-body textarea,
+    .modal-body input[type="submit"] {
+        width: 190px;
+        max-width: 190px;
+    }
+
+    .modal-body input[type="text"],
+    .modal-body input[type="email"],
+    .modal-body input[type="tel"] {
+        height: 40px;
+        padding: 8px 10px;
+        font-size: 11px;
+        border: 1px solid #B8BBC2;
+        border-radius: 8px;
+        opacity: 1;
+        margin-top: 3px;
+    }
+
+    .modal-body textarea {
+        height: 90px;
+        min-height: 90px;
+        padding: 8px 10px;
+        font-size: 11px;
+        border: 1px solid #B8BBC2;
+        border-radius: 8px;
+        opacity: 1;
+        margin-top: 3px;
+        resize: none;
+    }
+
+    .modal-body input[type="submit"] {
+        height: 40px;
+        font-size: 11px;
+        border-radius: 2px;
+        opacity: 1;
+        margin-top: 5px;
+    }
 }
 
 /* ==========================================================================

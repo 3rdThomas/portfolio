@@ -18,13 +18,17 @@ jQuery(document).ready(function($) {
         $('body').toggleClass('menu-open');
     });
 
-    // MODALE
+    // MODALE CONTACT
     var modal = $('#contact-modal');
     
     function openModal() {
         console.log('Opening modal');
         modal.fadeIn(300);
         $('body').addClass('modal-open');
+        // Fermer le menu mobile si ouvert
+        menuToggle.removeClass('active');
+        navigation.removeClass('toggled');
+        $('body').removeClass('menu-open');
     }
 
     function closeModal() {
@@ -33,6 +37,7 @@ jQuery(document).ready(function($) {
         $('body').removeClass('modal-open');
     }
 
+    // Ouvrir modale sur clic des liens contenant "contact"
     $(document).on('click', '.main-navigation a, .footer-navigation a', function(e) {
         var text = $(this).text().toLowerCase().trim();
         console.log('Link clicked:', text);
@@ -42,14 +47,18 @@ jQuery(document).ready(function($) {
         }
     });
 
+    // Fermer modale
     $('.modal-close, .modal-overlay').on('click', function(e) {
         e.preventDefault();
         closeModal();
     });
 
+    // Fermer modale avec Échap
     $(document).on('keydown', function(e) {
         if (e.key === 'Escape' && modal.is(':visible')) {
             closeModal();
         }
     });
+
+    console.log('All scripts initialized');
 });
