@@ -223,12 +223,12 @@ a:hover {
     line-height: 100%;
     letter-spacing: 0;
     text-transform: uppercase;
+    color: #000000;
     transition: var(--transition);
 }
 
-.main-navigation a:hover,
-.main-navigation .current-menu-item > a {
-    color: var(--primary-color);
+.main-navigation a:hover {
+    font-weight: 700;
 }
 
 /* Menu Toggle (Mobile) */
@@ -359,8 +359,11 @@ a:hover {
 }
 
 .footer-menu-list a:hover,
-.footer-menu-list .current-menu-item > a {
-    color: var(--primary-color);
+.footer-menu-list a:focus,
+.footer-menu-list .current-menu-item > a,
+.footer-menu-list .current_page_item > a {
+    color: #ffffff !important;
+    font-weight: 700;
 }
 
 /* Footer Copyright */
