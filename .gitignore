@@ -1,0 +1,34 @@
+# WordPress core files
+app/public/wp-admin/
+app/public/wp-includes/
+app/public/*.php
+app/public/license.txt
+app/public/readme.html
+
+# Keep only theme files
+app/public/wp-content/*
+!app/public/wp-content/themes/
+app/public/wp-content/themes/*
+!app/public/wp-content/themes/motaphoto/
+
+# Uploads
+app/public/wp-content/uploads/
+
+# Database
+app/sql/*.sql
+
+# Configuration
+app/public/wp-config.php
+conf/
+
+# Logs
+logs/
+
+# Local By Flywheel specific
+local-*.php
+
+# System files
+.DS_Store
+Thumbs.db
+*.log
+
