@@ -227,6 +227,9 @@ a:hover {
 }
 
 .main-navigation a:hover,
+.main-navigation .current-menu-item > a {
+    color: var(--primary-color);
+}
 
 /* Menu Toggle (Mobile) */
 .menu-toggle {

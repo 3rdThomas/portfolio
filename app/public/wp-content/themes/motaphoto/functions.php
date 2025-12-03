@@ -105,7 +105,7 @@ function motaphoto_scripts() {
         'motaphoto-scripts',
         get_template_directory_uri() . '/assets/js/scripts.js',
         array( 'jquery' ),
-        MOTAPHOTO_VERSION,
+        time(), // Force reload - change back to MOTAPHOTO_VERSION for production
         true
     );
 
