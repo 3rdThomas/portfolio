@@ -49,3 +49,20 @@
         </div>
     </header>
 
+    <?php if ( is_front_page() ) : ?>
+    <!-- Hero Section avec image de fond -->
+    <section class="hero-section">
+        <picture class="hero-image">
+            <source 
+                media="(max-width: 768px)" 
+                srcset="<?php echo esc_url( get_template_directory_uri() . '/assets/images/Header Mobile.jpg' ); ?>"
+            >
+            <img 
+                src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/Header.jpg' ); ?>" 
+                alt="<?php esc_attr_e('Photographe Event', 'motaphoto'); ?>"
+                class="hero-bg-image"
+            >
+        </picture>
+    </section>
+    <?php endif; ?>
+
