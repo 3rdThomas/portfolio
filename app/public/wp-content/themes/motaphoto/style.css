@@ -54,7 +54,12 @@ body {
    Typography
    ========================================================================== */
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
     font-family: var(--font-primary);
     font-weight: 700;
     line-height: 1.2;
@@ -350,7 +355,7 @@ a:hover {
     color: #FFFFFF;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    text-shadow: 
+    text-shadow:
         3px 3px 0 var(--primary-color),
         -3px -3px 0 var(--primary-color),
         3px -3px 0 var(--primary-color),
@@ -361,19 +366,176 @@ a:hover {
 }
 
 /* ==========================================================================
+   Selected Photo
+   ========================================================================== */
+
+
+.selected-photo-section {
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+    justify-content: space-between;
+    align-items: end;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.photo-information {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+    gap: 2rem;
+    padding-bottom: 3rem;
+    border-bottom: 0.5px solid #000000;
+}
+
+.photo-information h1 {
+    font-family: 'Space Mono', monospace;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 66px;
+    line-height: 58px;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    margin-left: -14px;
+}
+
+.photo-information p {
+    font-family: var(--font-primary);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 100%;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+.selected-photo {
+    width: 563px;
+    height: 844px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.selected-photo-image {
+    width: 563px;
+    height: 100%;
+    display: block;
+}
+
+.selected-photo-image img {
+    width: 563px;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+.contact-navigation-section {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    border-bottom: 0.5px solid #000000;
+}
+
+.contact-section {
+    flex: 1;
+    padding: 3rem 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8rem;
+}
+
+.contact-section p {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0;
+    text-align: right;
+    vertical-align: middle;
+}
+.contact-button {
+    width: 272px;
+    height: 50px;
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    border: none;
+    border-radius: 2px;
+    font-family: 'Space Mono', monospace;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 100%;
+    letter-spacing: 0;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: var(--transition);
+    background: #D8D8D8;
+    color: #000000;
+    text-decoration: none;
+}
+
+.contact-section a:hover,
+.contact-button:hover {
+    background: #000000;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.navigation-section {
+    width: 563px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8rem;
+}
+.photo-navigation {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+}
+.photo-arrows {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    .navigation-button {
+        font-size: 24px;
+        font-weight:lighter;
+        border: none;
+        cursor: pointer;
+        background: none;
+        color: #000000;
+    }
+}
+
+/* ==========================================================================
    Photos Gallery
    ========================================================================== */
 
 .photos-grid {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 1.5rem;
     justify-content: center;
     align-items: start;
     align-content: start;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 .photo-block {
+    width: calc((100% - 2rem) / 2);
     aspect-ratio: 564 / 495;
     overflow: hidden;
 }
@@ -393,6 +555,40 @@ a:hover {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+/* Load More Button */
+.load-more-container {
+    text-align: center;
+    margin-top: 1rem;
+    padding: 2rem 0;
+}
+
+.btn-load-more {
+    width: 100%;
+
+    height: 50px;
+    max-width: 272px;
+    background: #D8D8D8;
+    border: none;
+    color: #000000;
+    font-family: var(--font-primary);
+    font-size: 12px;
+    font-weight: 400;
+    padding: 8px 15px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+
+.btn-load-more:hover {
+    background: #000000;
+    color: #FFFFFF;
+}
+
+.btn-load-more:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 /* ==========================================================================
@@ -461,8 +657,8 @@ a:hover {
 
 .footer-menu-list a:hover,
 .footer-menu-list a:focus,
-.footer-menu-list .current-menu-item > a,
-.footer-menu-list .current_page_item > a {
+.footer-menu-list .current-menu-item>a,
+.footer-menu-list .current_page_item>a {
     color: #ffffff !important;
     font-weight: 700;
 }
@@ -590,7 +786,7 @@ article {
     .container {
         padding: 0 2rem;
     }
-    
+
     .site-content {
         padding: 1rem 0;
     }
@@ -708,7 +904,7 @@ article {
 
     .hero-title {
         font-size: clamp(1.5rem, 10vw, 3rem);
-        text-shadow: 
+        text-shadow:
             2px 2px 0 var(--primary-color),
             -2px -2px 0 var(--primary-color),
             2px -2px 0 var(--primary-color),
@@ -717,7 +913,11 @@ article {
     }
 
     .photos-grid {
-        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .photo-block {
+        width: 100%;
     }
 
     .site-logo img {
@@ -836,7 +1036,7 @@ article {
    Modal de contact
    ========================================================================== */
 
-   .modal-contact {
+.modal-contact {
     position: fixed;
     top: 0;
     left: 0;
@@ -846,7 +1046,7 @@ article {
     display: flex;
     align-items: center;
     justify-content: center;
-    
+
 }
 
 .modal-overlay {
@@ -856,7 +1056,7 @@ article {
     width: 100%;
     height: 100%;
     background-color: rgba(0, 0, 0, 0.8);
-   
+
 }
 
 .modal-content {
@@ -869,7 +1069,7 @@ article {
     max-height: 770px;
     overflow: hidden;
     box-sizing: border-box;
-    border: 5px solid rgb(0, 0, 0); 
+    border: 5px solid rgb(0, 0, 0);
 }
 
 .modal-close {
@@ -972,11 +1172,11 @@ body.modal-open {
     .modal-content {
         width: 90%;
     }
-    
+
     .modal-body {
         padding: 20px;
     }
-    
+
     .modal-header img {
         height: 80px;
     }

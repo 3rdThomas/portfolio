@@ -12,20 +12,24 @@ get_header();
     <div class="container">
         
         <?php
-        // WP Query pour récupérer les photos
+        // WP Query pour récupérer les 8 premières photos
         $photos_args = array(
             'post_type' => 'photo',
-            'posts_per_page' => -1, // Afficher toutes les photos, ou mettre un nombre limité
+            'posts_per_page' => 8,
             'orderby' => 'date',
             'order' => 'DESC',
         );
         
         $photos_query = new WP_Query($photos_args);
         
+        // Compter le total de photos pour savoir s'il y en a plus à charger
+        $total_photos = wp_count_posts('photo')->publish;
+        $has_more = $total_photos > 8;
+        
         if ($photos_query->have_posts()) :
             ?>
             <section class="photos-gallery">
-                <div class="photos-grid">
+                <div class="photos-grid" data-loaded="8" data-total="<?php echo esc_attr($total_photos); ?>">
                     <?php
                     while ($photos_query->have_posts()) :
                         $photos_query->the_post();
@@ -33,6 +37,14 @@ get_header();
                     endwhile;
                     ?>
                 </div>
+                
+                <?php if ($has_more) : ?>
+                    <div class="load-more-container">
+                        <button id="load-more-photos" class="btn-load-more">
+                            Charger plus
+                        </button>
+                    </div>
+                <?php endif; ?>
             </section>
             <?php
             wp_reset_postdata();

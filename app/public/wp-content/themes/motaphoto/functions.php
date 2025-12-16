@@ -30,6 +30,7 @@ function motaphoto_setup() {
     add_image_size( 'motaphoto-hero', 1920, 1080, true );
     add_image_size( 'motaphoto-thumbnail', 564, 495, true );
     add_image_size( 'motaphoto-large', 1200, 800, true );
+    add_image_size( 'motaphoto-nav-thumb', 81, 71, true ); // Miniature navigation
 
     // Register navigation menus
     register_nav_menus(
@@ -109,6 +110,16 @@ function motaphoto_scripts() {
         true
     );
 
+    // Localiser le script pour AJAX
+    wp_localize_script(
+        'motaphoto-scripts',
+        'motaphotoAjax',
+        array(
+            'ajaxurl' => admin_url( 'admin-ajax.php' ),
+            'nonce'   => wp_create_nonce( 'motaphoto_load_more' ),
+        )
+    );
+
     // Comment reply script
     if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
         wp_enqueue_script( 'comment-reply' );
@@ -138,3 +149,94 @@ function motaphoto_excerpt_more( $more ) {
     return $more;
 }
 add_filter( 'excerpt_more', 'motaphoto_excerpt_more' );
+
+/**
+ * AJAX: Charger plus de photos
+ */
+function motaphoto_load_more_photos() {
+    // Vérifier le nonce
+    check_ajax_referer( 'motaphoto_load_more', 'nonce' );
+
+    $offset = isset( $_POST['offset'] ) ? intval( $_POST['offset'] ) : 0;
+    $posts_per_page = 8;
+
+    $args = array(
+        'post_type'      => 'photo',
+        'posts_per_page' => $posts_per_page,
+        'offset'         => $offset,
+        'orderby'        => 'date',
+        'order'          => 'DESC',
+    );
+
+    $query = new WP_Query( $args );
+
+    if ( $query->have_posts() ) {
+        ob_start();
+        while ( $query->have_posts() ) {
+            $query->the_post();
+            get_template_part( 'template-part/photo-block' );
+        }
+        $html = ob_get_clean();
+
+        $total = wp_count_posts( 'photo' )->publish;
+        $loaded = $offset + $query->post_count;
+        $has_more = $loaded < $total;
+
+        wp_send_json_success( array(
+            'html'     => $html,
+            'has_more' => $has_more,
+            'loaded'   => $loaded,
+            'total'    => $total,
+        ) );
+    } else {
+        wp_send_json_error( array( 'message' => 'Aucune photo trouvée.' ) );
+    }
+
+    wp_reset_postdata();
+    wp_die();
+}
+add_action( 'wp_ajax_motaphoto_load_more_photos', 'motaphoto_load_more_photos' );
+add_action( 'wp_ajax_nopriv_motaphoto_load_more_photos', 'motaphoto_load_more_photos' );
+
+/**
+ * Récupère les photos adjacentes (précédente et suivante) avec bouclage
+ */
+function motaphoto_get_adjacent_photos( $current_post_id ) {
+    global $wpdb;
+    
+    // Récupérer toutes les photos triées par date
+    $photos = $wpdb->get_results( "
+        SELECT ID, post_date 
+        FROM {$wpdb->posts} 
+        WHERE post_type = 'photo' 
+        AND post_status = 'publish'
+        ORDER BY post_date DESC
+    " );
+    
+    if ( empty( $photos ) ) {
+        return array( 'previous' => null, 'next' => null );
+    }
+    
+    // Trouver l'index de la photo actuelle
+    $current_index = -1;
+    foreach ( $photos as $index => $photo ) {
+        if ( $photo->ID == $current_post_id ) {
+            $current_index = $index;
+            break;
+        }
+    }
+    
+    if ( $current_index === -1 ) {
+        return array( 'previous' => null, 'next' => null );
+    }
+    
+    // Calculer les index avec bouclage
+    $total = count( $photos );
+    $previous_index = ( $current_index + 1 ) % $total; // +1 car ordre DESC
+    $next_index = ( $current_index - 1 + $total ) % $total; // -1 car ordre DESC
+    
+    return array(
+        'previous' => get_post( $photos[ $previous_index ]->ID ),
+        'next'     => get_post( $photos[ $next_index ]->ID ),
+    );
+}
