@@ -24,9 +24,30 @@ $photo_formats = get_the_terms($photo_id, 'format_photo');
                     alt="<?php echo esc_attr($photo_title); ?>"
                     loading="lazy"
                 >
+                <div class="photo-block-overlay">
+                    <div class="photo-block-icon photo-block-icon-fullscreen">
+                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/icones/Icon_fullscreen.svg'); ?>" alt="Fullscreen" />
+                    </div>
+                    <div class="photo-block-icon photo-block-icon-view">
+                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/icones/Icon_eye.svg'); ?>" alt="View" />
+                    </div>
+                    <div class="photo-block-info">
+                        <?php if ($photo_reference) : ?>
+                            <div class="photo-block-reference"><?php echo esc_html($photo_reference); ?></div>
+                        <?php endif; ?>
+                        <?php if ($photo_categories && !is_wp_error($photo_categories)) : ?>
+                            <div class="photo-block-category">
+                                <?php
+                                $category_names = array_map(function($term) {
+                                    return esc_html($term->name);
+                                }, $photo_categories);
+                                echo implode(', ', $category_names);
+                                ?>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                </div>
             </div>
         <?php endif; ?>
-        
-        
     </a>
 </article>
