@@ -70,53 +70,101 @@ get_header();
             </div>
         </section>
         <section class="contact-navigation-section">
-            <div class="contact-section">
-                <p class="contact-description">Cette photo vous intéresse ?</p>
-                <button type="button" class="contact-button" id="open-contact-modal" <?php if ($reference) : ?>data-reference="<?php echo esc_attr($reference); ?>"<?php endif; ?>>Contact</button>
-            </div>
-            <div class="navigation-section">
-                <?php
-                $adjacent_photos = motaphoto_get_adjacent_photos( $photo_id );
-                $previous_photo = $adjacent_photos['previous'];
-                $next_photo = $adjacent_photos['next'];
-                
-                if ( $previous_photo ) {
-                    $previous_url = get_permalink( $previous_photo->ID );
-                } else {
-                    $previous_url = '#';
-                }
-                
-                if ( $next_photo ) {
-                    $next_url = get_permalink( $next_photo->ID );
-                    $next_thumbnail = get_the_post_thumbnail_url( $next_photo->ID, 'motaphoto-nav-thumb' );
-                    if ( ! $next_thumbnail ) {
-                        $next_thumbnail = get_the_post_thumbnail_url( $next_photo->ID, 'thumbnail' );
+            <div class="contact-navigation-container">
+                <div class="contact-section">
+                    <p class="contact-description">Cette photo vous intéresse ?</p>
+                    <button type="button" class="contact-button" id="open-contact-modal" <?php if ($reference) : ?>data-reference="<?php echo esc_attr($reference); ?>" <?php endif; ?>>Contact</button>
+                </div>
+                <div class="navigation-section">
+                    <?php
+                    $adjacent_photos = motaphoto_get_adjacent_photos($photo_id);
+                    $previous_photo = $adjacent_photos['previous'];
+                    $next_photo = $adjacent_photos['next'];
+
+                    if ($previous_photo) {
+                        $previous_url = get_permalink($previous_photo->ID);
+                    } else {
+                        $previous_url = '#';
                     }
-                } else {
-                    $next_url = '#';
-                    $next_thumbnail = '';
-                }
-                ?>
-                <div class="photo-navigation">
-                    
-                    <?php if ( $next_thumbnail && $next_photo ) : ?>
-                        <a href="<?php echo esc_url( $next_url ); ?>" class="next-photo-thumbnail" id="next-photo-link">
-                            <img src="<?php echo esc_url( $next_thumbnail ); ?>" alt="<?php echo esc_attr( get_the_title( $next_photo->ID ) ); ?>" width="81" height="71" />
-                        </a>
-                    <?php endif; ?>
-                    <div class="photo-arrows">
-                        <button type="button" class="navigation-button nav-arrow" id="previous-photo" data-url="<?php echo esc_url( $previous_url ); ?>">
-                            <span>←</span>
-                        </button>
-                        <button type="button" class="navigation-button nav-arrow" id="next-photo" data-url="<?php echo esc_url( $next_url ); ?>">
-                            <span>→</span>
-                        </button>
+
+                    if ($next_photo) {
+                        $next_url = get_permalink($next_photo->ID);
+                        $next_thumbnail = get_the_post_thumbnail_url($next_photo->ID, 'motaphoto-nav-thumb');
+                        if (! $next_thumbnail) {
+                            $next_thumbnail = get_the_post_thumbnail_url($next_photo->ID, 'thumbnail');
+                        }
+                    } else {
+                        $next_url = '#';
+                        $next_thumbnail = '';
+                    }
+                    ?>
+                    <div class="photo-navigation">
+
+                        <?php if ($next_thumbnail && $next_photo) : ?>
+                            <a href="<?php echo esc_url($next_url); ?>" class="next-photo-thumbnail" id="next-photo-link">
+                                <img src="<?php echo esc_url($next_thumbnail); ?>" alt="<?php echo esc_attr(get_the_title($next_photo->ID)); ?>" width="81" height="71" />
+                            </a>
+                        <?php endif; ?>
+                        <div class="photo-arrows">
+                            <button type="button" class="navigation-button nav-arrow" id="previous-photo" data-url="<?php echo esc_url($previous_url); ?>">
+                                <span>←</span>
+                            </button>
+                            <button type="button" class="navigation-button nav-arrow" id="next-photo" data-url="<?php echo esc_url($next_url); ?>">
+                                <span>→</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
-        <section class="contact-navigation-section">
-            
+        <section class="related-photos-section">
+            <?php
+            // Récupérer les catégories de la photo actuelle
+            $current_categories = get_the_terms($photo_id, 'categorie_photo');
+
+            if ($current_categories && !is_wp_error($current_categories)) {
+                // Extraire les IDs des catégories
+                $category_ids = array_map(function ($term) {
+                    return $term->term_id;
+                }, $current_categories);
+
+                // Requête pour récupérer les photos de la même catégorie (sauf la photo actuelle)
+                $related_args = array(
+                    'post_type' => 'photo',
+                    'posts_per_page' => 2,
+                    'post__not_in' => array($photo_id),
+                    'orderby' => 'date',
+                    'order' => 'DESC',
+                    'tax_query' => array(
+                        array(
+                            'taxonomy' => 'categorie_photo',
+                            'field' => 'term_id',
+                            'terms' => $category_ids,
+                        ),
+                    ),
+                );
+
+                $related_query = new WP_Query($related_args);
+
+                if ($related_query->have_posts()) :
+            ?>
+                    <div class="related-photos-container">
+                        <h2 class="related-photos-title">VOUS AIMEREZ AUSSI</h2>
+                        <div class="related-photos-grid">
+                            <?php
+                            while ($related_query->have_posts()) :
+                                $related_query->the_post();
+                                get_template_part('template-part/photo-block');
+                            endwhile;
+                            ?>
+                        </div>
+                    </div>
+            <?php
+                endif;
+
+                wp_reset_postdata();
+            }
+            ?>
         </section>
     <?php endwhile; ?>
 </main><!-- #main -->
