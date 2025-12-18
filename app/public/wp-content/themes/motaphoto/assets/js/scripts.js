@@ -90,10 +90,93 @@ jQuery(document).ready(function($) {
         }
     });
 
+    // FILTRES ET TRI
+    var filterCategory = $('#filter-category');
+    var filterFormat = $('#filter-format');
+    var filterSort = $('#filter-sort');
+    var photosGrid = $('.photos-grid');
+    var loadMoreContainer = $('.load-more-container');
+    var isLoading = false;
+
+    function getCurrentFilters() {
+        return {
+            category: filterCategory.val() || 0,
+            format: filterFormat.val() || 0,
+            sort: filterSort.val() || 'date-desc'
+        };
+    }
+
+    function filterPhotos(resetOffset) {
+        if (isLoading) {
+            return;
+        }
+
+        isLoading = true;
+        var filters = getCurrentFilters();
+        var offset = resetOffset ? 0 : (parseInt(photosGrid.data('loaded')) || 8);
+
+        // Afficher un indicateur de chargement
+        photosGrid.css('opacity', '0.5');
+
+        $.ajax({
+            url: motaphotoAjax.ajaxurl,
+            type: 'POST',
+            data: {
+                action: 'motaphoto_filter_photos',
+                nonce: motaphotoAjax.nonce,
+                category: filters.category,
+                format: filters.format,
+                sort: filters.sort,
+                offset: offset,
+            },
+            success: function(response) {
+                if (response.success) {
+                    // Remplacer ou ajouter les photos
+                    if (resetOffset) {
+                        photosGrid.html(response.data.html);
+                        photosGrid.data('loaded', response.data.loaded);
+                        photosGrid.data('total', response.data.total);
+                    } else {
+                        photosGrid.append(response.data.html);
+                        photosGrid.data('loaded', response.data.loaded);
+                    }
+
+                    // Gérer le bouton "Charger plus"
+                    if (response.data.has_more) {
+                        loadMoreContainer.show();
+                    } else {
+                        loadMoreContainer.hide();
+                    }
+                } else {
+                    photosGrid.html('<p class="no-photos">' + (response.data.message || 'Aucune photo trouvée.') + '</p>');
+                    loadMoreContainer.hide();
+                }
+                photosGrid.css('opacity', '1');
+                isLoading = false;
+            },
+            error: function() {
+                photosGrid.css('opacity', '1');
+                console.error('Erreur AJAX lors du filtrage');
+                isLoading = false;
+            }
+        });
+    }
+
+    // Écouter les changements sur les selects
+    filterCategory.on('change', function() {
+        filterPhotos(true);
+    });
+
+    filterFormat.on('change', function() {
+        filterPhotos(true);
+    });
+
+    filterSort.on('change', function() {
+        filterPhotos(true);
+    });
+
     // CHARGER PLUS DE PHOTOS
     var loadMoreBtn = $('#load-more-photos');
-    var photosGrid = $('.photos-grid');
-    var isLoading = false;
 
     loadMoreBtn.on('click', function(e) {
         e.preventDefault();
@@ -105,7 +188,7 @@ jQuery(document).ready(function($) {
         isLoading = true;
         var $button = $(this);
         var currentOffset = parseInt(photosGrid.data('loaded')) || 8;
-        var total = parseInt(photosGrid.data('total')) || 0;
+        var filters = getCurrentFilters();
 
         $button.text('Chargement...').prop('disabled', true);
 
@@ -116,6 +199,9 @@ jQuery(document).ready(function($) {
                 action: 'motaphoto_load_more_photos',
                 nonce: motaphotoAjax.nonce,
                 offset: currentOffset,
+                category: filters.category,
+                format: filters.format,
+                sort: filters.sort,
             },
             success: function(response) {
                 if (response.success) {

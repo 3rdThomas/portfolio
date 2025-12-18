@@ -11,6 +11,56 @@ get_header();
 <main id="primary" class="site-main front-page">
     <div class="container">
         
+        <!-- Filtres et Tri -->
+        <section class="photos-filters">
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label for="filter-category" class="screen-reader-text"><?php esc_html_e('Catégories', 'motaphoto'); ?></label>
+                    <select id="filter-category" class="filter-select">
+                        <option value=""><?php esc_html_e('CATÉGORIES', 'motaphoto'); ?></option>
+                        <?php
+                        $categories = get_terms(array(
+                            'taxonomy' => 'categorie_photo',
+                            'hide_empty' => true,
+                        ));
+                        if (!is_wp_error($categories) && !empty($categories)) {
+                            foreach ($categories as $category) {
+                                echo '<option value="' . esc_attr($category->term_id) . '">' . esc_html($category->name) . '</option>';
+                            }
+                        }
+                        ?>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="filter-format" class="screen-reader-text"><?php esc_html_e('Formats', 'motaphoto'); ?></label>
+                    <select id="filter-format" class="filter-select">
+                        <option value=""><?php esc_html_e('FORMATS', 'motaphoto'); ?></option>
+                        <?php
+                        $formats = get_terms(array(
+                            'taxonomy' => 'format_photo',
+                            'hide_empty' => true,
+                        ));
+                        if (!is_wp_error($formats) && !empty($formats)) {
+                            foreach ($formats as $format) {
+                                echo '<option value="' . esc_attr($format->term_id) . '">' . esc_html($format->name) . '</option>';
+                            }
+                        }
+                        ?>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="filter-sort" class="screen-reader-text"><?php esc_html_e('Trier par', 'motaphoto'); ?></label>
+                    <select id="filter-sort" class="filter-select">
+                        <option value="date-desc"><?php esc_html_e('TRIER PAR', 'motaphoto'); ?></option>
+                        <option value="date-desc"><?php esc_html_e('Date (plus récentes)', 'motaphoto'); ?></option>
+                        <option value="date-asc"><?php esc_html_e('Date (plus anciennes)', 'motaphoto'); ?></option>
+                    </select>
+                </div>
+            </div>
+        </section>
+        
         <?php
         // WP Query pour récupérer les 8 premières photos
         $photos_args = array(

@@ -158,15 +158,51 @@ function motaphoto_load_more_photos() {
     check_ajax_referer( 'motaphoto_load_more', 'nonce' );
 
     $offset = isset( $_POST['offset'] ) ? intval( $_POST['offset'] ) : 0;
+    $category = isset( $_POST['category'] ) ? intval( $_POST['category'] ) : 0;
+    $format = isset( $_POST['format'] ) ? intval( $_POST['format'] ) : 0;
+    $sort = isset( $_POST['sort'] ) ? sanitize_text_field( $_POST['sort'] ) : 'date-desc';
     $posts_per_page = 8;
 
     $args = array(
         'post_type'      => 'photo',
         'posts_per_page' => $posts_per_page,
         'offset'         => $offset,
-        'orderby'        => 'date',
-        'order'          => 'DESC',
+        'post_status'    => 'publish',
     );
+
+    // Ajouter les filtres de taxonomie
+    $tax_query = array();
+    if ( $category > 0 ) {
+        $tax_query[] = array(
+            'taxonomy' => 'categorie_photo',
+            'field'    => 'term_id',
+            'terms'    => $category,
+        );
+    }
+    if ( $format > 0 ) {
+        $tax_query[] = array(
+            'taxonomy' => 'format_photo',
+            'field'    => 'term_id',
+            'terms'    => $format,
+        );
+    }
+    if ( ! empty( $tax_query ) ) {
+        $tax_query['relation'] = 'AND';
+        $args['tax_query'] = $tax_query;
+    }
+
+    // Gérer le tri
+    switch ( $sort ) {
+        case 'date-asc':
+            $args['orderby'] = 'date';
+            $args['order'] = 'ASC';
+            break;
+        case 'date-desc':
+        default:
+            $args['orderby'] = 'date';
+            $args['order'] = 'DESC';
+            break;
+    }
 
     $query = new WP_Query( $args );
 
@@ -178,7 +214,12 @@ function motaphoto_load_more_photos() {
         }
         $html = ob_get_clean();
 
-        $total = wp_count_posts( 'photo' )->publish;
+        // Compter le total avec les mêmes filtres
+        $count_args = $args;
+        $count_args['posts_per_page'] = -1;
+        $count_args['fields'] = 'ids';
+        $count_query = new WP_Query( $count_args );
+        $total = $count_query->found_posts;
         $loaded = $offset + $query->post_count;
         $has_more = $loaded < $total;
 
@@ -197,6 +238,101 @@ function motaphoto_load_more_photos() {
 }
 add_action( 'wp_ajax_motaphoto_load_more_photos', 'motaphoto_load_more_photos' );
 add_action( 'wp_ajax_nopriv_motaphoto_load_more_photos', 'motaphoto_load_more_photos' );
+
+/**
+ * AJAX: Filtrer et trier les photos
+ */
+function motaphoto_filter_photos() {
+    // Vérifier le nonce
+    check_ajax_referer( 'motaphoto_load_more', 'nonce' );
+
+    $category = isset( $_POST['category'] ) ? intval( $_POST['category'] ) : 0;
+    $format = isset( $_POST['format'] ) ? intval( $_POST['format'] ) : 0;
+    $sort = isset( $_POST['sort'] ) ? sanitize_text_field( $_POST['sort'] ) : 'date-desc';
+    $offset = isset( $_POST['offset'] ) ? intval( $_POST['offset'] ) : 0;
+    $posts_per_page = 8;
+
+    // Construire les arguments de la requête
+    $args = array(
+        'post_type'      => 'photo',
+        'posts_per_page' => $posts_per_page,
+        'offset'         => $offset,
+        'post_status'    => 'publish',
+    );
+
+    // Ajouter les filtres de taxonomie
+    $tax_query = array();
+    if ( $category > 0 ) {
+        $tax_query[] = array(
+            'taxonomy' => 'categorie_photo',
+            'field'    => 'term_id',
+            'terms'    => $category,
+        );
+    }
+    if ( $format > 0 ) {
+        $tax_query[] = array(
+            'taxonomy' => 'format_photo',
+            'field'    => 'term_id',
+            'terms'    => $format,
+        );
+    }
+    if ( ! empty( $tax_query ) ) {
+        $tax_query['relation'] = 'AND';
+        $args['tax_query'] = $tax_query;
+    }
+
+    // Gérer le tri
+    switch ( $sort ) {
+        case 'date-asc':
+            $args['orderby'] = 'date';
+            $args['order'] = 'ASC';
+            break;
+        case 'date-desc':
+        default:
+            $args['orderby'] = 'date';
+            $args['order'] = 'DESC';
+            break;
+    }
+
+    $query = new WP_Query( $args );
+
+    if ( $query->have_posts() ) {
+        ob_start();
+        while ( $query->have_posts() ) {
+            $query->the_post();
+            get_template_part( 'template-part/photo-block' );
+        }
+        $html = ob_get_clean();
+
+        // Compter le total avec les mêmes filtres
+        $count_args = $args;
+        $count_args['posts_per_page'] = -1;
+        $count_args['fields'] = 'ids';
+        $count_query = new WP_Query( $count_args );
+        $total = $count_query->found_posts;
+        $loaded = $offset + $query->post_count;
+        $has_more = $loaded < $total;
+
+        wp_send_json_success( array(
+            'html'     => $html,
+            'has_more' => $has_more,
+            'loaded'   => $loaded,
+            'total'    => $total,
+        ) );
+    } else {
+        wp_send_json_success( array(
+            'html'     => '<p class="no-photos">' . esc_html__( 'Aucune photo trouvée.', 'motaphoto' ) . '</p>',
+            'has_more' => false,
+            'loaded'   => 0,
+            'total'    => 0,
+        ) );
+    }
+
+    wp_reset_postdata();
+    wp_die();
+}
+add_action( 'wp_ajax_motaphoto_filter_photos', 'motaphoto_filter_photos' );
+add_action( 'wp_ajax_nopriv_motaphoto_filter_photos', 'motaphoto_filter_photos' );
 
 /**
  * Récupère les photos adjacentes (précédente et suivante) avec bouclage
@@ -239,4 +375,33 @@ function motaphoto_get_adjacent_photos( $current_post_id ) {
         'previous' => get_post( $photos[ $previous_index ]->ID ),
         'next'     => get_post( $photos[ $next_index ]->ID ),
     );
+}
+
+/**
+ * Récupère une image aléatoire en format paysage du catalogue
+ * 
+ * @return array|false Tableau avec 'url' et 'alt' ou false si aucune image trouvée
+ */
+function motaphoto_get_random_landscape_image() {
+    $posts = get_posts( array(
+        'post_type'      => 'photo',
+        'posts_per_page' => -1,
+        'post_status'    => 'publish',
+        'meta_query'     => array( array( 'key' => '_thumbnail_id', 'compare' => 'EXISTS' ) ),
+    ) );
+    
+    $landscape_images = array();
+    
+    foreach ( $posts as $post ) {
+        $image = wp_get_attachment_image_src( get_post_thumbnail_id( $post->ID ), 'full' );
+        if ( $image && $image[1] > $image[2] ) {
+            $landscape_images[] = array(
+                'id'  => $post->ID,
+                'url' => $image[0],
+                'alt' => $post->post_title,
+            );
+        }
+    }
+    
+    return empty( $landscape_images ) ? false : $landscape_images[ array_rand( $landscape_images ) ];
 }
