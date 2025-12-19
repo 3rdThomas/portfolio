@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.site-header {
+    background: var(--bg-color);
+    padding: 1.5rem 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+}
+
+.site-branding {
+    flex-shrink: 0;
+    position: relative;
+}
+
+.site-logo {
+    display: block;
+    line-height: 0;
+}
+
+.site-logo img {
+    width: 216px;
+    height: 14px;
+    display: block;
+    opacity: 1;
+}
+
+.main-navigation {
+    position: relative;
+}
+
+.main-navigation .menu-primary-container ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 4rem;
+}
+
+.main-navigation ul li {
+    position: relative;
+}
+
+.main-navigation a {
+    display: block;
+    padding: 0.5rem 0;
+    font-family: 'Space Mono', monospace;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: #000000;
+    transition: var(--transition);
+}
+
+.main-navigation a:hover {
+    font-weight: 700;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    width: 40px;
+    height: 40px;
+    position: relative;
+}
+
+.menu-toggle-icon,
+.menu-toggle-icon::before,
+.menu-toggle-icon::after {
+    display: block;
+    width: 30px;
+    height: 3px;
+    background-color: var(--text-color);
+    transition: var(--transition);
+}
+
+.menu-toggle-icon {
+    position: relative;
+}
+
+.menu-toggle-icon::before,
+.menu-toggle-icon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+}
+
+.menu-toggle-icon::before {
+    top: -8px;
+}
+
+.menu-toggle-icon::after {
+    bottom: -8px;
+}
+
+.menu-toggle.active .menu-toggle-icon {
+    background-color: transparent;
+}
+
+.menu-toggle.active .menu-toggle-icon::before {
+    top: 0;
+    transform: rotate(45deg);
+}
+
+.menu-toggle.active .menu-toggle-icon::after {
+    bottom: 0;
+    transform: rotate(-45deg);
+}
+
+.screen-reader-text {
+    clip: rect(1px, 1px, 1px, 1px);
+    position: absolute !important;
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+}

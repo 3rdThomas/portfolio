@@ -90,9 +90,6 @@ add_action( 'after_setup_theme', 'motaphoto_content_width', 0 );
  * Enqueue scripts and styles
  */
 function motaphoto_scripts() {
-    // Main stylesheet
-    wp_enqueue_style( 'motaphoto-style', get_stylesheet_uri(), array(), MOTAPHOTO_VERSION );
-
     // Google Fonts
     wp_enqueue_style(
         'motaphoto-fonts',
@@ -100,6 +97,33 @@ function motaphoto_scripts() {
         array(),
         null
     );
+
+    // Main stylesheet (en-tête WordPress requis)
+    wp_enqueue_style( 'motaphoto-style', get_stylesheet_uri(), array(), MOTAPHOTO_VERSION );
+
+    // CSS modulaires
+    $css_files = array(
+        'base'        => 'base.css',
+        'header'      => 'header.css',
+        'hero'        => 'hero.css',
+        'filters'     => 'filters.css',
+        'gallery'     => 'gallery.css',
+        'single-photo' => 'single-photo.css',
+        'footer'      => 'footer.css',
+        'content'     => 'content.css',
+        'modal'       => 'modal.css',
+        'lightbox'    => 'lightbox.css',
+        'responsive'  => 'responsive.css',
+    );
+
+    foreach ( $css_files as $handle => $file ) {
+        wp_enqueue_style(
+            'motaphoto-' . $handle,
+            get_template_directory_uri() . '/assets/css/' . $file,
+            array( 'motaphoto-style' ),
+            MOTAPHOTO_VERSION
+        );
+    }
 
     // Main JavaScript
     wp_enqueue_script(
@@ -114,6 +138,15 @@ function motaphoto_scripts() {
     wp_enqueue_script(
         'motaphoto-lightbox',
         get_template_directory_uri() . '/assets/js/lightbox.js',
+        array( 'jquery' ),
+        MOTAPHOTO_VERSION,
+        true
+    );
+
+    // Custom Select JavaScript
+    wp_enqueue_script(
+        'motaphoto-custom-select',
+        get_template_directory_uri() . '/assets/js/custom-select.js',
         array( 'jquery' ),
         MOTAPHOTO_VERSION,
         true
