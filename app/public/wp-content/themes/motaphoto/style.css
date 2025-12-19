@@ -98,6 +98,12 @@ a:hover {
     padding: 0 6rem;
 }
 
+.front-page .container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 96px;
+}
+
 .site-content {
     flex: 1;
     padding: 2rem 0;
@@ -587,8 +593,12 @@ a:hover {
     display: flex;
     gap: 1.5rem;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: space-between;
     flex-wrap: wrap;
+}
+
+.filters-container .filter-group:last-child {
+    margin-left: auto;
 }
 
 .filter-group {
@@ -649,6 +659,16 @@ a:hover {
     align-content: start;
     max-width: 1200px;
     margin: 0 auto;
+}
+
+.front-page .photos-grid {
+    max-width: 100%;
+    width: 100%;
+    justify-content: flex-start;
+}
+
+.front-page .photo-block {
+    width: calc((100% - 1.5rem) / 2);
 }
 
 .photo-block {
@@ -966,6 +986,10 @@ article {
 
 @media (max-width: 768px) {
     .container {
+        padding: 0 2rem;
+    }
+
+    .front-page .container {
         padding: 0 2rem;
     }
 

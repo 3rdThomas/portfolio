@@ -152,6 +152,10 @@ add_filter( 'excerpt_more', 'motaphoto_excerpt_more' );
 
 /**
  * AJAX: Charger plus de photos
+ * 
+ * Cette fonction respecte les filtres actifs (catégories, formats) et utilise
+ * les taxonomies WordPress de manière dynamique pour maintenir la cohérence
+ * avec les filtres sélectionnés par l'utilisateur.
  */
 function motaphoto_load_more_photos() {
     // Vérifier le nonce
@@ -170,18 +174,19 @@ function motaphoto_load_more_photos() {
         'post_status'    => 'publish',
     );
 
-    // Ajouter les filtres de taxonomie
+    // Ajouter les filtres de taxonomie de manière dynamique
+    // Les taxonomies 'categorie_photo' et 'format_photo' sont utilisées ici
     $tax_query = array();
     if ( $category > 0 ) {
         $tax_query[] = array(
-            'taxonomy' => 'categorie_photo',
+            'taxonomy' => 'categorie_photo', // Taxonomie dynamique
             'field'    => 'term_id',
             'terms'    => $category,
         );
     }
     if ( $format > 0 ) {
         $tax_query[] = array(
-            'taxonomy' => 'format_photo',
+            'taxonomy' => 'format_photo', // Taxonomie dynamique
             'field'    => 'term_id',
             'terms'    => $format,
         );
@@ -241,6 +246,10 @@ add_action( 'wp_ajax_nopriv_motaphoto_load_more_photos', 'motaphoto_load_more_ph
 
 /**
  * AJAX: Filtrer et trier les photos
+ * 
+ * Cette fonction utilise les taxonomies WordPress 'categorie_photo' et 'format_photo'
+ * de manière dynamique. Toute nouvelle catégorie ou format ajouté dans WordPress
+ * sera automatiquement disponible pour le filtrage.
  */
 function motaphoto_filter_photos() {
     // Vérifier le nonce
@@ -260,18 +269,19 @@ function motaphoto_filter_photos() {
         'post_status'    => 'publish',
     );
 
-    // Ajouter les filtres de taxonomie
+    // Ajouter les filtres de taxonomie de manière dynamique
+    // Les taxonomies 'categorie_photo' et 'format_photo' sont utilisées ici
     $tax_query = array();
     if ( $category > 0 ) {
         $tax_query[] = array(
-            'taxonomy' => 'categorie_photo',
+            'taxonomy' => 'categorie_photo', // Taxonomie dynamique
             'field'    => 'term_id',
             'terms'    => $category,
         );
     }
     if ( $format > 0 ) {
         $tax_query[] = array(
-            'taxonomy' => 'format_photo',
+            'taxonomy' => 'format_photo', // Taxonomie dynamique
             'field'    => 'term_id',
             'terms'    => $format,
         );
