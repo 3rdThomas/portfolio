@@ -141,6 +141,9 @@ jQuery(document).ready(function($) {
                         photosGrid.data('loaded', response.data.loaded);
                     }
 
+                    // Réinitialiser la lightbox avec les nouvelles photos
+                    $(document).trigger('photosLoaded');
+
                     // Gérer le bouton "Charger plus"
                     if (response.data.has_more) {
                         loadMoreContainer.show();
@@ -210,6 +213,9 @@ jQuery(document).ready(function($) {
                     
                     // Mettre à jour le compteur
                     photosGrid.data('loaded', response.data.loaded);
+                    
+                    // Réinitialiser la lightbox avec les nouvelles photos
+                    $(document).trigger('photosLoaded');
                     
                     // Masquer le bouton si plus de photos à charger
                     if (!response.data.has_more) {

@@ -25,7 +25,12 @@ $photo_formats = get_the_terms($photo_id, 'format_photo');
                     loading="lazy"
                 >
                 <div class="photo-block-overlay">
-                    <div class="photo-block-icon photo-block-icon-fullscreen">
+                    <div class="photo-block-icon photo-block-icon-fullscreen" 
+                         data-photo-id="<?php echo esc_attr($photo_id); ?>"
+                         data-photo-url="<?php echo esc_url(get_the_post_thumbnail_url($photo_id, 'full')); ?>"
+                         data-photo-title="<?php echo esc_attr($photo_title); ?>"
+                         data-photo-reference="<?php echo esc_attr($photo_reference); ?>"
+                         data-photo-category="<?php echo esc_attr($photo_categories && !is_wp_error($photo_categories) ? implode(', ', array_map(function($term) { return $term->name; }, $photo_categories)) : ''); ?>">
                         <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/icones/Icon_fullscreen.svg'); ?>" alt="Fullscreen" />
                     </div>
                     <div class="photo-block-icon photo-block-icon-view">

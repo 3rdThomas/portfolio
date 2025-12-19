@@ -110,6 +110,15 @@ function motaphoto_scripts() {
         true
     );
 
+    // Lightbox JavaScript
+    wp_enqueue_script(
+        'motaphoto-lightbox',
+        get_template_directory_uri() . '/assets/js/lightbox.js',
+        array( 'jquery' ),
+        MOTAPHOTO_VERSION,
+        true
+    );
+
     // Localiser le script pour AJAX
     wp_localize_script(
         'motaphoto-scripts',

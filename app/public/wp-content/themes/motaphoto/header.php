@@ -54,16 +54,16 @@
         <?php if (is_front_page()) : ?>
             <!-- Hero Section avec image de fond -->
             <section class="hero-section">
-                <?php
+                    <?php
                 // Récupérer une image aléatoire en format paysage
-                $random_landscape = motaphoto_get_random_landscape_image();
-                $hero_image_url = $random_landscape['url'];
-                $hero_image_alt = $random_landscape['alt'];
-                ?>
-                <img
-                    src="<?php echo esc_url($hero_image_url); ?>"
-                    alt="<?php echo esc_attr($hero_image_alt); ?>"
-                    class="hero-bg-image">
+                    $random_landscape = motaphoto_get_random_landscape_image();
+                    $hero_image_url = $random_landscape['url'];
+                    $hero_image_alt = $random_landscape['alt'];
+                    ?>
+                    <img
+                        src="<?php echo esc_url($hero_image_url); ?>"
+                        alt="<?php echo esc_attr($hero_image_alt); ?>"
+                        class="hero-bg-image">
                 <h1 class="hero-title">PHOTOGRAPHE EVENT</h1>
             </section>
         <?php endif; ?>
