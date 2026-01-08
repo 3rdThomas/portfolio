@@ -1,12 +1,21 @@
 /**
  * Custom Select Dropdown
- * Remplace les selects natifs par des dropdowns personnalisés
+ * 
+ * Remplace les selects natifs par des dropdowns personnalisés avec :
+ * - Style personnalisé (fond sombre, option sélectionnée en bleu)
+ * - Checkmark sur l'option sélectionnée
+ * - Fermeture automatique au clic en dehors
+ * - Support des événements de changement du select natif
+ * - Réinitialisation après chargement AJAX
  */
 
 (function($) {
     'use strict';
 
-    // Créer un dropdown personnalisé à partir d'un select
+    /**
+     * Crée un dropdown personnalisé à partir d'un select natif
+     * @param {jQuery} $select - L'élément select à remplacer
+     */
     function createCustomSelect($select) {
         var selectId = $select.attr('id');
         var selectName = $select.attr('name') || selectId;
@@ -20,7 +29,7 @@
             '</button>');
         var $customSelectOptions = $('<ul class="custom-select-options" role="listbox"></ul>');
         
-        // Créer les options
+        // Créer les options à partir du select natif
         $select.find('option').each(function() {
             var $option = $(this);
             var value = $option.val();
@@ -42,15 +51,15 @@
         $customSelect.append($customSelectButton);
         $customSelect.append($customSelectOptions);
         
-        // Cacher le select natif
+        // Cacher le select natif mais le garder pour la soumission du formulaire
         $select.hide().after($customSelect);
         
-        // Gérer le clic sur le bouton
+        // Gérer le clic sur le bouton pour ouvrir/fermer le dropdown
         $customSelectButton.on('click', function(e) {
             e.stopPropagation();
             var isOpen = $customSelect.hasClass('open');
             
-            // Fermer tous les autres dropdowns
+            // Fermer tous les autres dropdowns ouverts
             $('.custom-select-wrapper').removeClass('open');
             $('.custom-select-button').attr('aria-expanded', 'false');
             
@@ -67,10 +76,10 @@
             var value = $option.data('value');
             var text = $option.find('.custom-select-option-text').text();
             
-            // Mettre à jour le select natif
+            // Mettre à jour le select natif (nécessaire pour la soumission du formulaire et les événements)
             $select.val(value).trigger('change');
             
-            // Mettre à jour l'affichage
+            // Mettre à jour l'affichage du dropdown personnalisé
             $customSelectOptions.find('.custom-select-option').removeClass('selected').find('.custom-select-checkmark').remove();
             $option.addClass('selected').prepend('<span class="custom-select-checkmark">✓</span>');
             $customSelectButton.find('.custom-select-text').text(text);
@@ -80,7 +89,7 @@
             $customSelectButton.attr('aria-expanded', 'false');
         });
         
-        // Fermer au clic en dehors
+        // Fermer le dropdown au clic en dehors
         $(document).on('click', function(e) {
             if (!$customSelect.is(e.target) && $customSelect.has(e.target).length === 0) {
                 $customSelect.removeClass('open');
@@ -89,15 +98,20 @@
         });
     }
 
-    // Initialiser tous les selects au chargement
+    // ==========================================================================
+    // INITIALISATION
+    // ==========================================================================
     $(document).ready(function() {
+        // Initialiser tous les selects au chargement de la page
         $('.filter-select').each(function() {
             createCustomSelect($(this));
         });
         
         // Réinitialiser après un chargement Ajax
+        // Événement personnalisé déclenché par scripts.js après un chargement AJAX
         $(document).on('photosLoaded', function() {
             $('.filter-select').each(function() {
+                // Ne créer le dropdown que s'il n'existe pas déjà
                 if (!$(this).next('.custom-select-wrapper').length) {
                     createCustomSelect($(this));
                 }

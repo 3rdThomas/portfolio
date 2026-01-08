@@ -1,10 +1,18 @@
 /**
  * Lightbox pour afficher les photos en plein écran
+ * 
+ * Fonctionnalités :
+ * - Affichage des photos en plein écran avec overlay
+ * - Navigation entre les photos (précédente/suivante)
+ * - Affichage des informations (référence, catégorie)
+ * - Navigation au clavier (flèches, Échap)
+ * - Synchronisation après chargement AJAX
  */
 
 (function($) {
     'use strict';
 
+    // Variables globales
     var lightbox = $('#lightbox');
     var lightboxImage = $('.lightbox-image');
     var lightboxReference = $('.lightbox-info .lightbox-reference .lightbox-value');
@@ -12,7 +20,10 @@
     var currentPhotos = [];
     var currentIndex = 0;
 
-    // Récupérer toutes les photos de la page
+    /**
+     * Initialise la liste des photos disponibles depuis les attributs data
+     * Cette fonction est appelée au chargement et après chaque chargement AJAX
+     */
     function initPhotos() {
         currentPhotos = [];
         $('.photo-block-icon-fullscreen').each(function() {
@@ -26,19 +37,23 @@
         });
     }
 
-    // Ouvrir la lightbox
+    /**
+     * Ouvre la lightbox avec la photo à l'index spécifié
+     * @param {number} index - Index de la photo dans currentPhotos
+     */
     function openLightbox(index) {
         if (currentPhotos.length === 0) return;
         
         currentIndex = index;
         var photo = currentPhotos[currentIndex];
         
+        // Mettre à jour l'image et les informations
         lightboxImage.attr('src', photo.url).attr('alt', photo.title);
         lightboxReference.text(photo.reference || '');
         lightboxCategory.text(photo.category || '');
         
         lightbox.fadeIn(300, function() {
-            // Synchroniser la largeur de la zone d'info avec l'image
+            // Synchroniser la largeur de la zone d'info avec l'image après le fadeIn
             syncInfoWidth();
         });
         
@@ -53,6 +68,7 @@
         // Calculer la largeur d'un bouton pour le placeholder
         var buttonWidth = prevBtn.outerWidth() || nextBtn.outerWidth() || 150;
         
+        // Afficher/masquer le bouton précédent et son placeholder
         if (currentIndex > 0) {
             prevBtn.show();
             prevPlaceholder.hide();
@@ -61,6 +77,7 @@
             prevPlaceholder.css('width', buttonWidth + 'px').show();
         }
         
+        // Afficher/masquer le bouton suivant et son placeholder
         if (currentIndex < currentPhotos.length - 1) {
             nextBtn.show();
             nextPlaceholder.hide();
@@ -70,7 +87,10 @@
         }
     }
 
-    // Synchroniser la largeur de la zone d'info avec l'image
+    /**
+     * Synchronise la largeur de la zone d'info avec la largeur réelle de l'image
+     * Nécessaire car l'image peut avoir une taille variable selon son aspect ratio
+     */
     function syncInfoWidth() {
         var imageWidth = lightboxImage.outerWidth();
         if (imageWidth > 0) {
@@ -83,31 +103,40 @@
         syncInfoWidth();
     });
 
-    // Fermer la lightbox
+    /**
+     * Ferme la lightbox
+     */
     function closeLightbox() {
         lightbox.fadeOut(300);
         $('body').removeClass('lightbox-open');
     }
 
-    // Photo précédente
+    /**
+     * Affiche la photo précédente
+     */
     function prevPhoto() {
         if (currentIndex > 0) {
             openLightbox(currentIndex - 1);
         }
     }
 
-    // Photo suivante
+    /**
+     * Affiche la photo suivante
+     */
     function nextPhoto() {
         if (currentIndex < currentPhotos.length - 1) {
             openLightbox(currentIndex + 1);
         }
     }
 
-    // Initialiser au chargement
+    // ==========================================================================
+    // INITIALISATION
+    // ==========================================================================
     $(document).ready(function() {
+        // Initialiser la liste des photos au chargement
         initPhotos();
         
-        // Ouvrir au clic sur l'icône plein écran
+        // Ouvrir la lightbox au clic sur l'icône plein écran
         $(document).on('click', '.photo-block-icon-fullscreen', function(e) {
             e.preventDefault();
             e.stopPropagation();
@@ -122,13 +151,13 @@
             }
         });
 
-        // Fermer au clic sur le bouton fermer
+        // Fermer la lightbox au clic sur le bouton fermer
         $('.lightbox-close').on('click', closeLightbox);
 
-        // Fermer au clic sur l'overlay
+        // Fermer la lightbox au clic sur l'overlay
         $('.lightbox-overlay').on('click', closeLightbox);
 
-        // Navigation
+        // Navigation avec les boutons
         $(document).on('click', '.lightbox-prev', function(e) {
             e.stopPropagation();
             prevPhoto();
@@ -153,6 +182,7 @@
         });
 
         // Réinitialiser les photos après un chargement Ajax
+        // Événement personnalisé déclenché par scripts.js après un chargement AJAX
         $(document).on('photosLoaded', function() {
             initPhotos();
         });

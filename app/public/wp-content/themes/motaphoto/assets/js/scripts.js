@@ -1,28 +1,39 @@
 /**
- * Motaphoto Theme Scripts
+ * Motaphoto Theme - Scripts Principaux
+ * 
+ * Gère :
+ * - Menu mobile (toggle)
+ * - Modal de contact
+ * - Filtres et tri des photos (AJAX)
+ * - Chargement infini des photos
+ * - Navigation entre photos
  */
-console.log('Scripts loaded');
 
 jQuery(document).ready(function($) {
-    console.log('jQuery ready');
-
+    
+    // ==========================================================================
     // MENU MOBILE
+    // ==========================================================================
     var menuToggle = $('.menu-toggle');
     var navigation = $('#site-navigation');
     
+    // Toggle du menu mobile au clic sur le bouton hamburger
     menuToggle.on('click', function(e) {
         e.preventDefault();
-        console.log('Menu clicked');
         $(this).toggleClass('active');
         navigation.toggleClass('toggled');
         $('body').toggleClass('menu-open');
     });
 
-    // MODALE CONTACT
+    // ==========================================================================
+    // MODAL DE CONTACT
+    // ==========================================================================
     var modal = $('#contact-modal');
     
+    /**
+     * Ouvre la modal de contact
+     */
     function openModal() {
-        console.log('Opening modal');
         modal.fadeIn(300);
         $('body').addClass('modal-open');
         // Fermer le menu mobile si ouvert
@@ -31,26 +42,22 @@ jQuery(document).ready(function($) {
         $('body').removeClass('menu-open');
     }
 
+    /**
+     * Ferme la modal de contact
+     */
     function closeModal() {
-        console.log('Closing modal');
         modal.fadeOut(300);
         $('body').removeClass('modal-open');
     }
 
-    // Ouvrir modale sur clic des liens contenant "contact"
-    $(document).on('click', '.main-navigation a, .footer-navigation a', function(e) {
-        var text = $(this).text().toLowerCase().trim();
-        console.log('Link clicked:', text);
-        if (text === 'contact') {
-            e.preventDefault();
-            openModal();
-        }
-    });
-
-    // Fonction pour préremplir le champ référence
+    /**
+     * Préremplit le champ référence dans le formulaire de contact
+     * @param {string} reference - La référence de la photo
+     */
     function fillReferenceField(reference) {
         if (!reference) return;
         
+        // Délai pour s'assurer que le formulaire est chargé
         setTimeout(function() {
             var refField = $('#contact-modal input[name="your-subject"]');
             if (refField.length > 0) {
@@ -59,7 +66,16 @@ jQuery(document).ready(function($) {
         }, 300);
     }
 
-    // Ouvrir modale et préremplir le champ référence depuis le bouton Contact de la photo
+    // Ouvrir modal depuis les liens de navigation contenant "contact"
+    $(document).on('click', '.main-navigation a, .footer-navigation a', function(e) {
+        var text = $(this).text().toLowerCase().trim();
+        if (text === 'contact') {
+            e.preventDefault();
+            openModal();
+        }
+    });
+
+    // Ouvrir modal depuis le bouton Contact d'une photo (galerie)
     $(document).on('click', '.btn-contact', function(e) {
         e.preventDefault();
         var reference = $(this).data('reference');
@@ -67,30 +83,33 @@ jQuery(document).ready(function($) {
         if (reference) fillReferenceField(reference);
     });
 
-    // Ouvrir modale depuis le bouton Contact de la page single-photo
+    // Ouvrir modal depuis le bouton Contact de la page single-photo
     $(document).on('click', '#open-contact-modal', function(e) {
         e.preventDefault();
         
+        // Récupérer la référence depuis l'attribut data ou le texte de la page
         var reference = $(this).data('reference') || $('.photo-reference').text().replace(/Référence\s*:\s*/i, '').trim();
         
         openModal();
         if (reference) fillReferenceField(reference);
     });
 
-    // Fermer modale
+    // Fermer modal au clic sur le bouton fermer ou l'overlay
     $('.modal-close, .modal-overlay').on('click', function(e) {
         e.preventDefault();
         closeModal();
     });
 
-    // Fermer modale avec Échap
+    // Fermer modal avec la touche Échap
     $(document).on('keydown', function(e) {
         if (e.key === 'Escape' && modal.is(':visible')) {
             closeModal();
         }
     });
 
-    // FILTRES ET TRI
+    // ==========================================================================
+    // FILTRES ET TRI DES PHOTOS
+    // ==========================================================================
     var filterCategory = $('#filter-category');
     var filterFormat = $('#filter-format');
     var filterSort = $('#filter-sort');
@@ -98,6 +117,10 @@ jQuery(document).ready(function($) {
     var loadMoreContainer = $('.load-more-container');
     var isLoading = false;
 
+    /**
+     * Récupère les valeurs actuelles des filtres
+     * @returns {object} Objet contenant category, format et sort
+     */
     function getCurrentFilters() {
         return {
             category: filterCategory.val() || 0,
@@ -106,6 +129,10 @@ jQuery(document).ready(function($) {
         };
     }
 
+    /**
+     * Filtre et affiche les photos selon les critères sélectionnés
+     * @param {boolean} resetOffset - Si true, réinitialise l'offset à 0
+     */
     function filterPhotos(resetOffset) {
         if (isLoading) {
             return;
@@ -131,7 +158,7 @@ jQuery(document).ready(function($) {
             },
             success: function(response) {
                 if (response.success) {
-                    // Remplacer ou ajouter les photos
+                    // Remplacer ou ajouter les photos selon le contexte
                     if (resetOffset) {
                         photosGrid.html(response.data.html);
                         photosGrid.data('loaded', response.data.loaded);
@@ -144,7 +171,7 @@ jQuery(document).ready(function($) {
                     // Réinitialiser la lightbox avec les nouvelles photos
                     $(document).trigger('photosLoaded');
 
-                    // Gérer le bouton "Charger plus"
+                    // Afficher/masquer le bouton "Charger plus"
                     if (response.data.has_more) {
                         loadMoreContainer.show();
                     } else {
@@ -159,13 +186,12 @@ jQuery(document).ready(function($) {
             },
             error: function() {
                 photosGrid.css('opacity', '1');
-                console.error('Erreur AJAX lors du filtrage');
                 isLoading = false;
             }
         });
     }
 
-    // Écouter les changements sur les selects
+    // Écouter les changements sur les selects de filtres
     filterCategory.on('change', function() {
         filterPhotos(true);
     });
@@ -178,7 +204,9 @@ jQuery(document).ready(function($) {
         filterPhotos(true);
     });
 
-    // CHARGER PLUS DE PHOTOS
+    // ==========================================================================
+    // CHARGEMENT INFINI DES PHOTOS
+    // ==========================================================================
     var loadMoreBtn = $('#load-more-photos');
 
     loadMoreBtn.on('click', function(e) {
@@ -208,10 +236,10 @@ jQuery(document).ready(function($) {
             },
             success: function(response) {
                 if (response.success) {
-                    // Ajouter les nouvelles photos
+                    // Ajouter les nouvelles photos à la galerie
                     photosGrid.append(response.data.html);
                     
-                    // Mettre à jour le compteur
+                    // Mettre à jour le compteur de photos chargées
                     photosGrid.data('loaded', response.data.loaded);
                     
                     // Réinitialiser la lightbox avec les nouvelles photos
@@ -225,19 +253,19 @@ jQuery(document).ready(function($) {
                     }
                 } else {
                     $button.text('Charger plus').prop('disabled', false);
-                    console.error('Erreur:', response.data.message);
                 }
                 isLoading = false;
             },
             error: function() {
                 $button.text('Charger plus').prop('disabled', false);
-                console.error('Erreur AJAX');
                 isLoading = false;
             }
         });
     });
 
-    // Navigation entre les photos
+    // ==========================================================================
+    // NAVIGATION ENTRE LES PHOTOS (page single-photo)
+    // ==========================================================================
     $(document).on('click', '#previous-photo, #next-photo', function(e) {
         e.preventDefault();
         var url = $(this).data('url');
@@ -245,6 +273,4 @@ jQuery(document).ready(function($) {
             window.location.href = url;
         }
     });
-
-    console.log('All scripts initialized');
 });

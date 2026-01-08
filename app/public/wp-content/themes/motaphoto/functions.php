@@ -125,12 +125,12 @@ function motaphoto_scripts() {
         );
     }
 
-    // Main JavaScript
+    // Main JavaScript - Scripts principaux (menu, modal, filtres, chargement infini)
     wp_enqueue_script(
         'motaphoto-scripts',
         get_template_directory_uri() . '/assets/js/scripts.js',
         array( 'jquery' ),
-        time(), // Force reload - change back to MOTAPHOTO_VERSION for production
+        MOTAPHOTO_VERSION,
         true
     );
 
@@ -388,11 +388,15 @@ add_action( 'wp_ajax_nopriv_motaphoto_filter_photos', 'motaphoto_filter_photos' 
 
 /**
  * Récupère les photos adjacentes (précédente et suivante) avec bouclage
+ * Utilisée pour la navigation entre photos sur la page single-photo
+ * 
+ * @param int $current_post_id - ID de la photo actuelle
+ * @return array Tableau avec 'previous' et 'next' contenant les objets WP_Post ou null
  */
 function motaphoto_get_adjacent_photos( $current_post_id ) {
     global $wpdb;
     
-    // Récupérer toutes les photos triées par date
+    // Récupérer toutes les photos publiées triées par date (plus récentes en premier)
     $photos = $wpdb->get_results( "
         SELECT ID, post_date 
         FROM {$wpdb->posts} 
@@ -405,7 +409,7 @@ function motaphoto_get_adjacent_photos( $current_post_id ) {
         return array( 'previous' => null, 'next' => null );
     }
     
-    // Trouver l'index de la photo actuelle
+    // Trouver l'index de la photo actuelle dans la liste
     $current_index = -1;
     foreach ( $photos as $index => $photo ) {
         if ( $photo->ID == $current_post_id ) {
@@ -418,10 +422,12 @@ function motaphoto_get_adjacent_photos( $current_post_id ) {
         return array( 'previous' => null, 'next' => null );
     }
     
-    // Calculer les index avec bouclage
+    // Calculer les index avec bouclage (la dernière photo pointe vers la première)
     $total = count( $photos );
-    $previous_index = ( $current_index + 1 ) % $total; // +1 car ordre DESC
-    $next_index = ( $current_index - 1 + $total ) % $total; // -1 car ordre DESC
+    // Précédente : +1 car l'ordre est DESC (plus récentes en premier)
+    $previous_index = ( $current_index + 1 ) % $total;
+    // Suivante : -1 car l'ordre est DESC
+    $next_index = ( $current_index - 1 + $total ) % $total;
     
     return array(
         'previous' => get_post( $photos[ $previous_index ]->ID ),
@@ -431,10 +437,12 @@ function motaphoto_get_adjacent_photos( $current_post_id ) {
 
 /**
  * Récupère une image aléatoire en format paysage du catalogue
+ * Utilisée pour l'image de fond de la section hero
  * 
- * @return array|false Tableau avec 'url' et 'alt' ou false si aucune image trouvée
+ * @return array|false Tableau avec 'id', 'url' et 'alt' ou false si aucune image trouvée
  */
 function motaphoto_get_random_landscape_image() {
+    // Récupérer toutes les photos publiées avec une image mise en avant
     $posts = get_posts( array(
         'post_type'      => 'photo',
         'posts_per_page' => -1,
@@ -444,16 +452,18 @@ function motaphoto_get_random_landscape_image() {
     
     $landscape_images = array();
     
+    // Filtrer pour ne garder que les images en format paysage (largeur > hauteur)
     foreach ( $posts as $post ) {
         $image = wp_get_attachment_image_src( get_post_thumbnail_id( $post->ID ), 'full' );
         if ( $image && $image[1] > $image[2] ) {
-                    $landscape_images[] = array(
+            $landscape_images[] = array(
                 'id'  => $post->ID,
                 'url' => $image[0],
                 'alt' => $post->post_title,
-                    );
-                }
-            }
+            );
+        }
+    }
     
+    // Retourner une image aléatoire ou false si aucune image paysage trouvée
     return empty( $landscape_images ) ? false : $landscape_images[ array_rand( $landscape_images ) ];
 }
