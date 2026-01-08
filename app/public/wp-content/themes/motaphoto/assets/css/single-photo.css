@@ -121,9 +121,11 @@
 .related-photos-title {
     font-family: 'Space Mono', monospace;
     font-weight: 400;
+    font-style: normal;
     font-size: 18px;
     line-height: 100%;
-    letter-spacing: 0;
+    letter-spacing: 10%;
+    vertical-align: middle;
     text-transform: uppercase;
     color: #000000;
     margin: 0;

@@ -447,13 +447,13 @@ function motaphoto_get_random_landscape_image() {
     foreach ( $posts as $post ) {
         $image = wp_get_attachment_image_src( get_post_thumbnail_id( $post->ID ), 'full' );
         if ( $image && $image[1] > $image[2] ) {
-            $landscape_images[] = array(
+                    $landscape_images[] = array(
                 'id'  => $post->ID,
                 'url' => $image[0],
                 'alt' => $post->post_title,
-            );
-        }
-    }
+                    );
+                }
+            }
     
     return empty( $landscape_images ) ? false : $landscape_images[ array_rand( $landscape_images ) ];
 }

@@ -141,6 +141,7 @@
         font-size: 27.59px;
         line-height: 100%;
         letter-spacing: 0;
+        -webkit-text-stroke: 1px #FFFFFF;
     }
 
     /* Filters Mobile */
@@ -199,6 +200,11 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
+    }
+
+    /* Désactiver le hover sur les images en mobile */
+    .photo-block-link:hover .photo-block-overlay {
+        opacity: 0;
     }
 
     .related-photos-grid .photo-block {
@@ -314,6 +320,87 @@
         border-radius: 2px;
         opacity: 1;
         margin-top: 5px;
+    }
+
+    /* Single Photo Page Mobile */
+    .selected-photo-section {
+        flex-direction: column;
+        padding: 0 2rem;
+        gap: 2rem;
+        align-items: stretch;
+    }
+
+    .selected-photo-section .selected-photo {
+        width: 100%;
+        order: 1;
+    }
+
+    .selected-photo-image {
+        width: 100%;
+    }
+
+    .selected-photo-image img {
+        width: 100%;
+        height: auto;
+    }
+
+    .selected-photo-section .photo-information {
+        order: 2;
+        padding-bottom: 2rem;
+        gap: 1rem;
+    }
+
+    .photo-information h1 {
+        font-size: 36px;
+        line-height: 1.2;
+        margin-left: 0;
+    }
+
+    .photo-information p {
+        font-size: 12px;
+    }
+
+    .contact-navigation-section {
+        padding: 0 2rem;
+    }
+
+    .contact-navigation-container {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .contact-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+        padding: 2rem 0;
+        width: 100%;
+    }
+
+    .contact-section p {
+        text-align: left;
+        font-size: 14px;
+    }
+
+    .contact-button {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .navigation-section {
+        display: none;
+    }
+
+    .related-photos-section {
+        padding: 3rem 2rem;
+    }
+
+    .related-photos-container {
+        gap: 2rem;
+    }
+
+    .related-photos-title {
+        font-size: 16px;
     }
 
     /* Lightbox Mobile */

@@ -33,7 +33,7 @@ $total_photos = wp_count_posts('photo')->publish;
                     <label for="filter-category" class="screen-reader-text"><?php esc_html_e('Catégories', 'motaphoto'); ?></label>
                     <select id="filter-category" class="filter-select">
                         <option value=""><?php esc_html_e('CATÉGORIES', 'motaphoto'); ?></option>
-                        <?php
+        <?php
                         // Récupérer dynamiquement toutes les catégories de photos depuis la taxonomie
                         // hide_empty = true : n'affiche que les catégories qui ont au moins une photo
                         $categories = get_terms(array('taxonomy' => 'categorie_photo', 'hide_empty' => true));
@@ -82,11 +82,11 @@ $total_photos = wp_count_posts('photo')->publish;
         <?php if ($photos_query->have_posts()) : ?>
             <section class="photos-gallery">
                 <div class="photos-grid" data-loaded="8" data-total="<?php echo esc_attr($total_photos); ?>">
-                    <?php 
+                    <?php
                     // Boucle pour afficher chaque photo
                     while ($photos_query->have_posts()) : $photos_query->the_post(); 
                         get_template_part('template-part/photo-block');
-                    endwhile; 
+                    endwhile;
                     ?>
                 </div>
                 
