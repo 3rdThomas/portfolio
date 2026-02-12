@@ -12,7 +12,68 @@
     align-items: center;
 }
 
+.header-title {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.7rem 1rem;
+    background-color: #f0f0f0;
+}
+
 .site-title {
-    font-size: 1.5rem;
+    color: #000;
+    leading-trim: both;
+    text-edge: cap;
+    font-family: "Josefin Sans", sans-serif;
+    font-size: 24px;
+    font-style: normal;
     font-weight: 600;
+    line-height: normal;
+}
+
+.site-title-description {
+    color: #000;
+    leading-trim: both;
+    text-edge: cap;
+    font-family: "Josefin Slab", serif;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+/* Menu principal */
+.primary-menu {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 1.5rem;
+}
+
+.primary-menu a {
+    color: #000;
+    text-decoration: none;
+    leading-trim: both;
+    text-edge: cap;
+    font-family: "Josefin Slab", serif;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    padding: 0.7rem 1rem;
+    background-color: #f0f0f0;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    display: inline-block;
+    text-transform: lowercase;
+}
+.primary-menu a:hover {
+    background-color: #80AC6C;
+    color: #fff;
+    transform: translateY(-3px) scale(1.02);
+}
+/* Masquer l'élément du menu correspondant à la page actuelle */
+.primary-menu .current-menu-item {
+    display: none;
 }

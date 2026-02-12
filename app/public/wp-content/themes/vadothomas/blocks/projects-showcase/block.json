@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 2,
+  "name": "vadothomas/projects-showcase",
+  "title": "Projects Showcase",
+  "category": "widgets",
+  "icon": "images-alt2",
+  "description": "Ruban horizontal de projets (CPT) avec image mise en avant et animations.",
+  "textdomain": "vadothomas",
+  "attributes": {
+    "postType": {
+      "type": "string",
+      "default": "projet"
+    },
+    "postsToShow": {
+      "type": "number",
+      "default": 4
+    }
+  },
+  "editorScript": "file:./build/index.js",
+  "script": "file:./build/index.js",
+  "style": "file:./build/style-index.css",
+  "editorStyle": "file:./build/index.css"
+}

@@ -22,18 +22,33 @@
         <header class="site-header">
             <div class="container">
                 <div class="header-inner">
-                    <div class="header-title flex items-center gap-4 bg-gray-200 px-6 py-3 inline-flex">
-                        <h1 class="site-title font-bold text-xl m-0">VADO Thomas</h1>
-                        <h2 class="site-title-description font-normal text-lg text-gray-700 m-0">Développeur Web</h2>
+                    <div class="header-title">
+                        <h1 class="site-title">VADO Thomas</h1><h2 class="site-title-description">Développeur Web</h2>
                     </div>
                 <?php
-                if (has_nav_menu('primary')) {
-                    wp_nav_menu(array(
+                if ( has_nav_menu( 'primary' ) ) {
+                    wp_nav_menu( array(
                         'theme_location' => 'primary',
                         'menu_class'     => 'primary-menu',
                         'container'      => 'nav',
                         'container_class'=> 'site-navigation',
-                    ));
+                    ) );
+                } else {
+                    $projets_page = get_page_by_path( 'projets' );
+                    $is_accueil = is_front_page();
+                    $is_projets = $projets_page && is_page( $projets_page->ID );
+                    ?>
+                    <nav class="site-navigation">
+                        <ul class="primary-menu">
+                            <?php if ( ! $is_accueil ) : ?>
+                                <li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Accueil</a></li>
+                            <?php endif; ?>
+                            <?php if ( $projets_page && ! $is_projets ) : ?>
+                                <li><a href="<?php echo esc_url( get_permalink( $projets_page ) ); ?>">Projets</a></li>
+                            <?php endif; ?>
+                        </ul>
+                    </nav>
+                    <?php
                 }
                 ?>
                 </div>

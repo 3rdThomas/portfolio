@@ -21,7 +21,6 @@ yarn.lock
 *.map
 *.min.js
 *.min.css
-assets/css/output.css
 
 # Temporary files
 *.tmp

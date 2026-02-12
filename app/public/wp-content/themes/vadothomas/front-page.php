@@ -9,9 +9,12 @@ get_header();
 ?>
 
 <main class="site-main">
-    <div class="container">
-        <h2>Bienvenue</h2>
-    </div>
+    <section class="hero">
+        <div class="hero-container">
+            <p class="hero-intro">Lorem</p>
+            <h2 class="hero-title">IPSUM</h2>
+        </div>
+    </section>
 </main>
 
 <?php
