@@ -35,8 +35,23 @@ add_action( 'after_setup_theme', 'portfolio_setup' );
  * Enqueue scripts and styles
  */
 function portfolio_scripts() {
-    wp_enqueue_style( 'portfolio-style', get_stylesheet_uri(), array(), PORTFOLIO_VERSION );
+    // Tailwind CSS compiled output
+    wp_enqueue_style( 
+        'portfolio-tailwind',
+        get_template_directory_uri() . '/assets/css/output.css',
+        array(),
+        PORTFOLIO_VERSION
+    );
     
+    // Style.css for theme info
+    wp_enqueue_style( 
+        'portfolio-style', 
+        get_stylesheet_uri(), 
+        array( 'portfolio-tailwind' ), 
+        PORTFOLIO_VERSION 
+    );
+    
+    // Additional custom CSS files if needed
     $css_files = array(
         'base',
         'header',
@@ -48,7 +63,7 @@ function portfolio_scripts() {
         wp_enqueue_style(
             'portfolio-' . $file,
             get_template_directory_uri() . '/assets/css/' . $file . '.css',
-            array( 'portfolio-style' ),
+            array( 'portfolio-tailwind' ),
             PORTFOLIO_VERSION
         );
     }

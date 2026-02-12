@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Header - Portfolio
  * 
@@ -21,7 +22,20 @@
         <header class="site-header">
             <div class="container">
                 <div class="header-inner">
-                    <h1 class="site-title">Portfolio</h1>
+                    <div class="header-title flex items-center gap-4 bg-gray-200 px-6 py-3 inline-flex">
+                        <h1 class="site-title font-bold text-xl m-0">VADO Thomas</h1>
+                        <h2 class="site-title-description font-normal text-lg text-gray-700 m-0">Développeur Web</h2>
+                    </div>
+                <?php
+                if (has_nav_menu('primary')) {
+                    wp_nav_menu(array(
+                        'theme_location' => 'primary',
+                        'menu_class'     => 'primary-menu',
+                        'container'      => 'nav',
+                        'container_class'=> 'site-navigation',
+                    ));
+                }
+                ?>
                 </div>
             </div>
         </header>
