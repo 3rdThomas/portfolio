@@ -9,7 +9,7 @@ app/public/readme.html
 app/public/wp-content/*
 !app/public/wp-content/themes/
 app/public/wp-content/themes/*
-!app/public/wp-content/themes/motaphoto/
+!app/public/wp-content/themes/vadothomas/
 
 # Uploads
 app/public/wp-content/uploads/
