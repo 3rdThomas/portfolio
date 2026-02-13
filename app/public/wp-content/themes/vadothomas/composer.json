@@ -1,0 +1,10 @@
+{
+    "name": "vadothomas/portfolio-theme",
+    "description": "Theme Portfolio Vadothomas",
+    "require-dev": {
+        "php-stubs/wordpress-stubs": "^6.7"
+    },
+    "config": {
+        "allow-plugins": true
+    }
+}

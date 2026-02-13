@@ -1,0 +1,69 @@
+/* ==========================================================================
+   Animations viewport (style Framer Motion)
+   ========================================================================== */
+
+:root {
+    --animate-duration: 0.6s;
+    --animate-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* État initial : invisible */
+.js-animate-in.animate-ready {
+    opacity: 0;
+    transition-property: opacity, transform;
+    transition-duration: var(--animate-duration);
+    transition-timing-function: var(--animate-ease);
+}
+
+/* État visible */
+.js-animate-in.in-view {
+    opacity: 1;
+}
+
+/* fadeUp */
+.js-animate-in[data-animate="fadeUp"].animate-ready {
+    transform: translateY(28px);
+}
+.js-animate-in[data-animate="fadeUp"].in-view {
+    transform: translateY(0);
+}
+
+/* fadeIn */
+.js-animate-in[data-animate="fadeIn"].animate-ready {
+    transform: none;
+}
+.js-animate-in[data-animate="fadeIn"].in-view {
+    transform: none;
+}
+
+/* fadeLeft */
+.js-animate-in[data-animate="fadeLeft"].animate-ready {
+    transform: translateX(32px);
+}
+.js-animate-in[data-animate="fadeLeft"].in-view {
+    transform: translateX(0);
+}
+
+/* fadeRight */
+.js-animate-in[data-animate="fadeRight"].animate-ready {
+    transform: translateX(-32px);
+}
+.js-animate-in[data-animate="fadeRight"].in-view {
+    transform: translateX(0);
+}
+
+/* scale */
+.js-animate-in[data-animate="scale"].animate-ready {
+    transform: scale(0.92);
+}
+.js-animate-in[data-animate="scale"].in-view {
+    transform: scale(1);
+}
+
+/* scale + fade */
+.js-animate-in[data-animate="scaleUp"].animate-ready {
+    transform: scale(0.94) translateY(16px);
+}
+.js-animate-in[data-animate="scaleUp"].in-view {
+    transform: scale(1) translateY(0);
+}

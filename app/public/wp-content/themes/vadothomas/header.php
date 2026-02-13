@@ -12,11 +12,13 @@
 <head>
     <meta charset="<?php bloginfo('charset'); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>document.documentElement.classList.add('page-transition-in');</script>
     <?php wp_head(); ?>
 </head>
 
 <body <?php body_class(); ?>>
     <?php wp_body_open(); ?>
+    <div class="page-transition-overlay" aria-hidden="true"></div>
 
     <div id="page" class="site">
         <header class="site-header">
@@ -43,8 +45,8 @@
                             <?php if ( ! $is_accueil ) : ?>
                                 <li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Accueil</a></li>
                             <?php endif; ?>
-                            <?php if ( $projets_page && ! $is_projets ) : ?>
-                                <li><a href="<?php echo esc_url( get_permalink( $projets_page ) ); ?>">Projets</a></li>
+                            <?php if ( $is_accueil ) : ?>
+                                <li><a href="#projets" class="anchor-projets">mes projets</a></li>
                             <?php endif; ?>
                         </ul>
                     </nav>

@@ -54,6 +54,7 @@ function portfolio_scripts() {
         'bento',
         'footer',
         'responsive',
+        'viewport-animate',
     );
 
     foreach ( $css_files as $file ) {
@@ -64,6 +65,24 @@ function portfolio_scripts() {
             PORTFOLIO_VERSION
         );
     }
+
+    // Transition fade blanc entre pages (toutes les pages)
+    wp_enqueue_script(
+        'portfolio-page-transition',
+        get_template_directory_uri() . '/assets/js/page-transition.js',
+        array(),
+        PORTFOLIO_VERSION,
+        true
+    );
+
+    // Animations viewport (style Framer Motion)
+    wp_enqueue_script(
+        'portfolio-viewport-animate',
+        get_template_directory_uri() . '/assets/js/viewport-animate.js',
+        array(),
+        PORTFOLIO_VERSION,
+        true
+    );
 
     // GSAP pour l'animation de typing
     if ( is_front_page() ) {
@@ -78,6 +97,30 @@ function portfolio_scripts() {
             'portfolio-text-type',
             get_template_directory_uri() . '/assets/js/text-type.js',
             array( 'gsap' ),
+            PORTFOLIO_VERSION,
+            true
+        );
+        wp_enqueue_script(
+            'portfolio-hero-parallax',
+            get_template_directory_uri() . '/assets/js/hero-parallax.js',
+            array(),
+            PORTFOLIO_VERSION,
+            true
+        );
+    }
+
+    // Single projet : CSS + lightbox JS
+    if ( is_singular( 'projet' ) ) {
+        wp_enqueue_style(
+            'portfolio-single-projet',
+            get_template_directory_uri() . '/assets/css/single-projet.css',
+            array( 'portfolio-style' ),
+            PORTFOLIO_VERSION
+        );
+        wp_enqueue_script(
+            'portfolio-lightbox',
+            get_template_directory_uri() . '/assets/js/lightbox.js',
+            array(),
             PORTFOLIO_VERSION,
             true
         );

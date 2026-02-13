@@ -28,9 +28,9 @@
         let isDeleting = false;
         let displayedText = '';
 
-        const typingSpeed = 55;
-        const deletingSpeed = 25;
-        const pauseDuration = 1500;
+        const typingSpeed = 60;
+        const deletingSpeed = 40;
+        const pauseDuration = 900;
 
         function typeText() {
             const currentText = texts[currentTextIndex];

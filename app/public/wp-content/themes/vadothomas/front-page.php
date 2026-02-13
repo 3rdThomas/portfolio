@@ -1,10 +1,13 @@
 <?php
-
 /**
  * Page d'accueil - Portfolio
- * 
+ *
  * @package Portfolio
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
 get_header();
 ?>
@@ -13,7 +16,7 @@ get_header();
   <section class="hero">
     <div class="hero-container">
       <p class="hero-intro">Je suis...</p>
-      <h2 class="hero-title" data-texts='["Développeur Web", "Créatif", "Passionné"]'></h2>
+      <h2 class="hero-title" data-texts='["Développeur Web !", "Créatif.", "Passionné.", "Curieux."]'></h2>
     </div>
   </section>
 
@@ -29,10 +32,10 @@ get_header();
 
   if (! empty($projects)) :
   ?>
-    <section class="projects-bento">
-      <div class="container">``
+    <section id="projets" class="projects-bento">
+      <div class="container">
         <div class="bento-container">
-          <div class="bento-grid">
+          <div class="bento-grid" data-stagger="70">
             <?php foreach ($projects as $index => $project) : ?>
               <?php
               $thumb_url = get_the_post_thumbnail_url($project->ID, 'large');
@@ -48,7 +51,7 @@ get_header();
                 $size_class = 'bento-tall'; // 1x2
               }
               ?>
-              <a href="<?php echo esc_url($link); ?>" class="bento-card <?php echo esc_attr($size_class); ?>">
+              <a href="<?php echo esc_url($link); ?>" class="bento-card js-animate-in <?php echo esc_attr($size_class); ?>" data-animate="scaleUp">
                 <?php if ($thumb_url) : ?>
                   <img src="<?php echo esc_url($thumb_url); ?>" alt="<?php echo esc_attr($title); ?>" class="bento-image">
                 <?php endif; ?>
@@ -58,7 +61,7 @@ get_header();
               </a>
             <?php endforeach; ?>
           </div>
-          <div class="bento-footer">
+          <div class="bento-footer js-animate-in" data-animate="fadeUp" data-delay="150">
             <a href="https://www.linkedin.com/in/vado-thomas-251888200/" class="bento-footer-text" target="_blank">LinkedIn</a>
             <a href="mailto:vado.thomas.pro@gmail.com" class="bento-footer-text" target="_blank">vado.thomas.pro@gmail.com</a>
           </div>
