@@ -61,9 +61,25 @@ while ( have_posts() ) :
 <main class="site-main single-projet">
     <div class="single-projet__inner">
 
-        <!-- 1) Header : titre + meta -->
+        <!-- 1) Header : titre à gauche, technologies à droite (3 lignes par colonne) + meta -->
+        <?php
+        $tech_chunks = ( $terms_tech && ! is_wp_error( $terms_tech ) ) ? array_chunk( $terms_tech, 3 ) : array();
+        ?>
         <header class="single-projet__header js-animate-in" data-animate="fadeUp">
-            <h1 class="single-projet__title"><?php the_title(); ?></h1>
+            <div class="single-projet__header-row">
+                <h1 class="single-projet__title"><?php the_title(); ?></h1>
+                <?php if ( ! empty( $tech_chunks ) ) : ?>
+                <div class="single-projet__techs">
+                    <?php foreach ( $tech_chunks as $column ) : ?>
+                    <div class="single-projet__tech-col">
+                        <?php foreach ( $column as $term ) : ?>
+                        <span class="single-projet__tech-item"><?php echo esc_html( $term->name ); ?></span>
+                        <?php endforeach; ?>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+                <?php endif; ?>
+            </div>
             <div class="single-projet__meta">
                 <?php if ( $github_url ) : ?>
                     <a href="<?php echo esc_url( $github_url ); ?>" target="_blank" rel="noopener noreferrer">Github</a>

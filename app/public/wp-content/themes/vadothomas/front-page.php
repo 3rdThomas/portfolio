@@ -61,7 +61,7 @@ get_header();
               </a>
             <?php endforeach; ?>
           </div>
-          <div class="bento-footer js-animate-in" data-animate="fadeUp" data-delay="150">
+          <div class="bento-footer">
             <a href="https://www.linkedin.com/in/vado-thomas-251888200/" class="bento-footer-text" target="_blank">LinkedIn</a>
             <a href="mailto:vado.thomas.pro@gmail.com" class="bento-footer-text" target="_blank">vado.thomas.pro@gmail.com</a>
           </div>
