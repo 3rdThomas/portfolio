@@ -14,7 +14,7 @@
     justify-content: flex-start;
     width: fit-content;
     margin: 0 auto;
-    padding: 0 80px;
+    padding: 0 120px;
 }
 .hero-intro {
     color: #000;
@@ -29,9 +29,30 @@
 .hero-title {
     color: #80AC6C;
     font-family: "Josefin Slab", serif;
-    font-size: 140px;
+    font-size: 6rem;
     font-style: normal;
     font-weight: 300;
     line-height: normal;
     margin: 0;
+    white-space: pre-wrap;
+}
+
+.hero-title-text {
+    display: inline-block;
+}
+
+.hero-title-cursor {
+    display: inline-block;
+    margin-left: 0.25rem;
+    opacity: 1;
+    animation: blink 0.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
 }
