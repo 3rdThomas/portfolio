@@ -1,11 +1,22 @@
 /**
- * Transition entre pages : fade blanc au clic, fade out à l'arrivée
+ * Transition entre pages : fade blanc au clic, fade out à l'arrivée.
+ *
+ * Fonctionnement :
+ * - une div `.page-transition-overlay` (présente dans le header) recouvre l’écran
+ * - au chargement, on enlève la classe `page-transition-in` pour révéler la page
+ * - au clic sur un lien interne, on remet `page-transition-in`, on attend, puis on navigue
+ *
+ * Pour désactiver l’effet sur un lien précis :
+ * - lui ajouter `target="_blank"` ou `download` ou un `href` ancre (#section)
  */
 (function() {
     'use strict';
 
     const FADE_DURATION = 400;
 
+    /**
+     * Attache la logique de fade in/out à l’overlay et aux liens du document.
+     */
     function initPageTransition() {
         const overlay = document.querySelector('.page-transition-overlay');
         if (!overlay) return;

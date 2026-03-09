@@ -13,6 +13,7 @@ get_header();
 ?>
 
 <main class="site-main">
+  <!-- Section hero : accroche principale avec le texte animé -->
   <section class="hero">
     <div class="hero-container">
       <p class="hero-intro">Je suis...</p>
@@ -20,8 +21,29 @@ get_header();
     </div>
   </section>
 
+  <!-- Section Profil : à remplir avec votre formation et vos compétences -->
+  <section id="profil" class="profile js-animate-in" data-animate="fadeUp">
+    <div class="container" data-stagger="80">
+      <!-- Titre de la section, typé comme les autres titres du site -->
+      <h2 class="profile-title">Profil</h2>
+
+      <!-- Colonne Formation : remplace ce texte par ton parcours -->
+      <div class="profile-column profile-column--left js-animate-in" data-animate="fadeRight">
+        <h3>Formation</h3>
+        <p>- Baccalauréat Scientifique - Sciences Economiques et Sociales, Numérique et Sciences Informatiques - AMEP</p>
+        <p>- BTS Sciences Numériques et Technologiques (Option Développement Web) - AMEP</p>
+      </div>
+
+      <!-- Colonne Compétences : remplace ce texte par tes skills -->
+      <div class="profile-column profile-column--right js-animate-in" data-animate="fadeLeft">
+        <h3>Compétences</h3>
+        <p>- HTML, CSS, JavaScript, PHP, SQL, GitHub, WordPress, SEO, accessibilité, responsive design, etc.</p>
+      </div>
+    </div>
+  </section>
+
   <?php
-  // Section Bento - Projets
+  // Section Bento - Projets (grille de projets avec effet bento)
   $projects = get_posts(array(
     'post_type'      => 'projet',
     'posts_per_page' => 6,
@@ -33,6 +55,7 @@ get_header();
   if (! empty($projects)) :
   ?>
     <section id="projets" class="projects-bento">
+      
       <div class="container">
         <div class="bento-container">
           <div class="bento-grid" data-stagger="70">

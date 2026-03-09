@@ -126,7 +126,7 @@ while ( have_posts() ) :
         <section class="single-projet__section single-projet__context js-animate-in" data-animate="fadeUp">
             <h2 class="single-projet__section-title">Contexte</h2>
             <div class="single-projet__section-content">
-                <?php echo wp_kses_post( $contexte ); ?>
+                <?php echo wp_kses_post( nl2br( $contexte ) ); ?>
             </div>
         </section>
         <?php endif; ?>
@@ -157,7 +157,7 @@ while ( have_posts() ) :
             <div class="single-projet__section single-projet__section--split js-animate-in" data-animate="fadeUp">
                 <h2 class="single-projet__section-title">Difficultés</h2>
                 <div class="single-projet__section-content">
-                    <?php echo wp_kses_post( $difficulties ); ?>
+                    <?php echo wp_kses_post( nl2br( $difficulties ) ); ?>
                 </div>
             </div>
             <?php endif; ?>
@@ -165,7 +165,7 @@ while ( have_posts() ) :
             <div class="single-projet__section single-projet__section--split js-animate-in" data-animate="fadeUp">
                 <h2 class="single-projet__section-title">Solutions techniques</h2>
                 <div class="single-projet__section-content">
-                    <?php echo wp_kses_post( $solutions ); ?>
+                    <?php echo wp_kses_post( nl2br( $solutions ) ); ?>
                 </div>
             </div>
             <?php endif; ?>

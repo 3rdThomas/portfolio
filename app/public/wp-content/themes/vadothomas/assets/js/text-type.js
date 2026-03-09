@@ -1,10 +1,23 @@
 /**
- * Text Type Animation avec GSAP
- * Effet de typing pour le hero title
+ * Text Type Animation avec GSAP.
+ * Effet de typing pour le hero title.
+ *
+ * Fonctionnement :
+ * - on lit l’attribut `data-texts` du titre `.hero-title` (tableau JSON de textes)
+ * - on insère deux spans : `.hero-title-text` + `.hero-title-cursor`
+ * - on « tape » puis « efface » chaque texte, en boucle
+ *
+ * Paramétrage :
+ * - modifie le tableau dans le HTML :
+ *   <h2 class="hero-title" data-texts='["Texte 1","Texte 2"]'></h2>
+ * - ajuste `typingSpeed`, `deletingSpeed`, `pauseDuration` pour changer le rythme
  */
 (function() {
     'use strict';
 
+    /**
+     * Prépare le DOM du titre et lance la boucle de typing.
+     */
     function initTextType() {
         const heroTitle = document.querySelector('.hero-title');
         if (!heroTitle) return;
@@ -28,10 +41,15 @@
         let isDeleting = false;
         let displayedText = '';
 
-        const typingSpeed = 60;
-        const deletingSpeed = 40;
-        const pauseDuration = 900;
+        // Vitesses en millisecondes
+        const typingSpeed = 60;     // temps entre chaque lettre tapée
+        const deletingSpeed = 40;   // temps entre chaque lettre supprimée
+        const pauseDuration = 900;  // pause en fin de mot avant effacement
 
+        /**
+         * Boucle principale de typing / deleting.
+         * Gère l’état courant (texte en cours, index, mode suppression ou écriture).
+         */
         function typeText() {
             const currentText = texts[currentTextIndex];
 

@@ -1,0 +1,80 @@
+/* ==========================================================================
+   Section Profil (formation + compétences)
+   --------------------------------------------------------------------------
+   Reprend le style global du site :
+   - container central 1440px
+   - typographies Josefin Sans / Josefin Slab
+   - mêmes couleurs (#000 et vert #80AC6C)
+   ========================================================================== */
+
+.profile {
+    padding: 4rem 0;
+    background: #fff;
+}
+
+.profile .container {
+    display: grid;
+    grid-template-columns: 1.2fr 1.8fr;
+    gap: 2rem 3rem;
+    align-items: flex-start;
+}
+
+/* Titre principal de la section */
+.profile-title {
+    grid-column: 1 / -1;
+    margin: 0 0 1rem;
+    color: #80AC6C;
+    font-family: "Josefin Slab", serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    line-height: normal;
+}
+
+.profile-column h3 {
+    margin: 0 0 0.5rem;
+    color: #000;
+    font-family: "Josefin Sans", sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.profile-column p {
+    margin: 0;
+    color: #333;
+    font-family: "Josefin Slab", serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+/* Variante gauche/droite si besoin d’ajuster */
+.profile-column--left {
+}
+
+.profile-column--right {
+}
+
+/* Responsive : la section passe en une colonne sur mobile */
+@media (max-width: 1024px) {
+    .profile .container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .profile {
+        padding: 3rem 0;
+    }
+
+    .profile .container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .profile-title {
+        font-size: 2rem;
+    }
+}
+

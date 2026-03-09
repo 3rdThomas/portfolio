@@ -47,11 +47,13 @@ function portfolio_scripts() {
     );
     wp_enqueue_style( 'portfolio-style', get_stylesheet_uri(), array(), PORTFOLIO_VERSION );
     
+    // Feuilles de style modulaires du thème (ordre important pour les surcharges)
     $css_files = array(
         'base',
         'header',
         'hero',
         'bento',
+        'profile',
         'footer',
         'responsive',
         'viewport-animate',
